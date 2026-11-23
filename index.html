@@ -28,24 +28,24 @@
     button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
     .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
 
-    /* NAVBAR & HERO */
+    /* NAVBAR */
     #progress-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--amber); z-index: 1000; transition: width 0.1s linear; }
     .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 900; padding: 16px 0; transition: all 0.4s var(--ease); background: transparent; }
     .navbar.scrolled { background: rgba(13,13,13,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 10px 0; box-shadow: 0 4px 24px rgba(0,0,0,0.6); }
     .navbar .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .logo { font-family: var(--font-classic); font-size: clamp(1.4rem, 5vw, 1.8rem); letter-spacing: 1px; color: var(--text-primary); white-space: nowrap; }
+    .logo { font-family: var(--font-classic); font-size: clamp(1.4rem, 5vw, 1.8rem); letter-spacing: 1px; color: var(--text-primary); white-space: nowrap; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
     .logo span { color: var(--amber); }
     .nav-links { display: none; align-items: center; gap: 4px; list-style: none; }
-    .nav-links a { position: relative; color: var(--text-primary); font-size: 0.82rem; font-weight: 500; padding: 8px 10px; border-radius: 8px; }
+    .nav-links a { position: relative; color: var(--text-primary); font-size: 0.82rem; font-weight: 500; padding: 8px 10px; border-radius: 8px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
     .nav-links a::after { content: ''; position: absolute; bottom: 2px; left: 10px; right: 10px; height: 2px; background: var(--amber); border-radius: 2px; transform: scaleX(0); transform-origin: left; transition: transform 0.35s var(--ease); }
     .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
     .nav-links a.active { color: var(--amber); }
     .nav-right { display: flex; align-items: center; gap: 8px; }
-    .lang-toggle { display: flex; align-items: center; gap: 2px; background: rgba(255,255,255,0.08); border-radius: 999px; padding: 3px; border: 1px solid rgba(255,255,255,0.15); }
-    .lang-toggle button { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.6); transition: all 0.3s var(--ease); }
+    .lang-toggle { display: flex; align-items: center; gap: 2px; background: rgba(0,0,0,0.4); border-radius: 999px; padding: 3px; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
+    .lang-toggle button { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.8); transition: all 0.3s var(--ease); }
     .lang-toggle button.active { background: var(--amber); color: #111; }
     .btn-nav-booking { display: none; align-items: center; gap: 6px; background: var(--amber); color: #111; font-weight: 700; font-size: 0.8rem; padding: 10px 18px; border-radius: 999px; transition: all 0.3s var(--ease); }
-    .hamburger { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 12px; gap: 5px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); }
+    .hamburger { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 12px; gap: 5px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
     .hamburger span { display: block; width: 20px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: all 0.4s var(--ease); }
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
@@ -56,30 +56,47 @@
     .mobile-menu a { display: block; color: var(--text-primary); font-size: 1.05rem; font-weight: 500; padding: 14px 8px; border-bottom: 1px solid var(--border-subtle); }
     .mobile-menu .btn-mobile-booking { display: flex; justify-content: center; background: var(--amber); color: #111; font-weight: 700; padding: 16px; border-radius: 999px; margin-top: 20px; }
 
-    .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; background: #000; }
+    /* HERO SECTION - SISTEM PAKU (ABSOLUTE POSITION) */
+    .hero { position: relative; height: 100svh; overflow: hidden; background: #000; }
+    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(1.15) contrast(1.05); z-index: 1; }
     
-    /* BACKGROUND HERO: DITAMBAH FILTER BRIGHTNESS (SANGAT TERANG) */
-    .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; filter: brightness(1.6) contrast(1.1); }
+    /* Konten Hero dilepas dari flexbox, dipaku posisinya */
+    .hero-content { position: absolute; inset: 0; z-index: 2; }
     
-    /* OVERLAY HITAM SANGAT TIPIS (0.1) */
-    .hero-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.1); z-index: 1; }
+    /* 1. Teks MEDA'S - Dipaku di 22% dari atas */
+    .hero h1 { 
+      position: absolute; top: 22%; left: 0; width: 100%; text-align: center;
+      font-family: var(--font-classic); font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1.1; color: var(--text-primary); 
+      text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7); 
+    }
     
-    /* PADDING ATAS DIKURANGI AGAR TEKS NAIK KE PALING ATAS */
-    .hero-content { position: relative; z-index: 2; text-align: center; padding: 100px 24px 80px; max-width: 820px; }
+    /* 2. Teks THE BEST - Dipaku di 32% dari atas (pas di bawah papan nama) */
+    .hero-sub-title { 
+      position: absolute; top: 32%; left: 0; width: 100%; text-align: center;
+      font-family: var(--font-classic); font-weight: 700; font-size: clamp(1.1rem, 4vw, 1.6rem); color: var(--amber); 
+      text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,1); 
+    }
     
-    /* TEXT SHADOW AGAR TETAP TERBACA */
-    .hero h1 { font-family: var(--font-classic); font-size: clamp(2.8rem, 10vw, 5rem); line-height: 1.05; color: var(--text-primary); margin-bottom: 16px; text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 20px rgba(0,0,0,0.5); }
-    .hero h1 .line { display: block; opacity: 0; transform: translateY(30px); animation: lineUp 0.7s var(--ease) forwards; }
-    .hero h1 .line:nth-child(1) { animation-delay: 0.3s; }
+    /* 3. Deskripsi & Tombol - Dipaku di 10% dari bawah */
+    .hero-bottom { 
+      position: absolute; bottom: 8%; left: 0; width: 100%; padding: 0 24px;
+      display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
+    }
+    .hero-desc { font-size: clamp(0.95rem, 3vw, 1.1rem); color: var(--text-primary); max-width: 600px; font-weight: 500; line-height: 1.5; text-shadow: 0 2px 10px rgba(0,0,0,1); margin: 0; }
+    .hero-cta { display: flex; justify-content: center; width: 100%; }
+    
+    /* TOMBOL DENGAN GARIS PUTIH */
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--amber); color: #fff; font-weight: 700; font-size: 1rem; padding: 16px 36px; border-radius: 999px; transition: all 0.3s var(--ease); border: 2px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+    .btn-primary:hover { background: #c49137; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(217,164,65,0.5); }
+
+    /* Animasi */
+    .hero h1, .hero-sub-title, .hero-desc, .hero-cta { opacity: 0; transform: translateY(20px); animation: lineUp 0.8s var(--ease) forwards; }
+    .hero h1 { animation-delay: 0.2s; }
+    .hero-sub-title { animation-delay: 0.4s; }
+    .hero-desc { animation-delay: 0.6s; }
+    .hero-cta { animation-delay: 0.8s; }
     @keyframes lineUp { to { opacity: 1; transform: translateY(0); } }
-    
-    .hero-sub { font-size: clamp(1rem, 3vw, 1.2rem); color: var(--text-primary); max-width: 700px; margin: 0 auto 32px; opacity: 0; animation: lineUp 0.7s var(--ease) 0.7s forwards; text-shadow: 0 3px 10px rgba(0,0,0,0.9); font-weight: 500; }
-    .hero-sub .sub-title { font-family: var(--font-classic); font-weight: 700; font-size: 1.5em; display: block; margin-bottom: 12px; color: var(--amber); text-transform: capitalize; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
-    
-    .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; opacity: 0; animation: lineUp 0.7s var(--ease) 0.9s forwards; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 0.9rem; padding: 14px 28px; border-radius: 999px; transition: all 0.3s var(--ease); }
-    .btn-outline { background: rgba(0,0,0,0.3); color: var(--text-primary); border: 1.5px solid rgba(250,250,247,0.6); backdrop-filter: blur(5px); }
-    .btn-outline:hover { background: rgba(255,255,255,0.2); border-color: var(--text-primary); transform: translateY(-2px);}
+
     .barber-divider { height: 6px; width: 100%; background: repeating-linear-gradient(-45deg, var(--brick) 0px, var(--brick) 12px, #FAFAF7 12px, #FAFAF7 24px, #0d0d0d 24px, #0d0d0d 36px, #FAFAF7 36px, #FAFAF7 48px); background-size: 200% 100%; animation: barberMove 8s linear infinite; }
     @keyframes barberMove { from { background-position: 0 0; } to { background-position: 200% 0; } }
 
@@ -181,19 +198,19 @@
     <a href="#" class="btn-mobile-booking" id="mobileBooking" target="_blank">Booking via WhatsApp</a>
   </div>
 
+  <!-- HERO SECTION -->
   <section class="hero" id="beranda">
     <img src="IMG-20261105-WA0010.jpg" alt="MEDA'S Barbershop" class="hero-bg">
-    <div class="hero-overlay"></div>
+    
     <div class="hero-content">
-      <h1>
-        <span class="line" data-i18n="hero.line1">MEDA'S BARBERSHOP</span>
-      </h1>
-      <p class="hero-sub" data-i18n="hero.sub">
-        <span class="sub-title">The Best Barbershop In Town</span>
-        Barbershop terbaik di kota anda dengan Tukang Cukur ramah dan terampil, tempat nyaman, AC dan WiFi gratis.
-      </p>
-      <div class="hero-cta">
-        <a href="#layanan" class="btn btn-outline" data-i18n="hero.cta">Lihat Layanan + Harga</a>
+      <h1 data-i18n="hero.line1">MEDA'S</h1>
+      <div class="hero-sub-title" data-i18n="hero.subtitle">THE BEST BARBERSHOP IN TOWN</div>
+      
+      <div class="hero-bottom">
+        <p class="hero-desc" data-i18n="hero.desc">Barbershop terbaik di kota anda dengan Tukang Cukur ramah dan terampil, tempat nyaman, AC dan WiFi gratis.</p>
+        <div class="hero-cta">
+          <a href="#layanan" class="btn btn-primary" data-i18n="hero.cta">Lihat Layanan + Harga</a>
+        </div>
       </div>
     </div>
   </section>
@@ -442,8 +459,9 @@
       id: {
         'nav.home': 'Beranda', 'nav.services': 'Layanan', 'nav.about': 'Cabang', 'nav.location': 'Lokasi', 'nav.booking': 'Booking',
         'wa.message': "Hallo MEDA’S Barbershop, saya mau potong rambut. Apa sekarang ada slot untuk saya?",
-        'hero.line1': "MEDA'S BARBERSHOP",
-        'hero.sub': '<span class="sub-title">The Best Barbershop In Town</span> Barbershop terbaik di kota anda dengan Tukang Cukur ramah dan terampil, tempat nyaman, AC dan WiFi gratis.',
+        'hero.line1': "MEDA'S",
+        'hero.subtitle': "THE BEST BARBERSHOP IN TOWN",
+        'hero.desc': 'Barbershop terbaik di kota anda dengan Tukang Cukur ramah dan terampil, tempat nyaman, AC dan WiFi gratis.',
         'hero.cta': 'Lihat Layanan + Harga',
         'why.title': 'MENGAPA <span class="accent">MEDA\'S Barbershop</span>?',
         'why.desc': 'Bukan sekadar potong rambut — ini soal pengalaman dan kenyamanan.',
@@ -464,8 +482,9 @@
       en: {
         'nav.home': 'Home', 'nav.services': 'Services', 'nav.about': 'Branches', 'nav.location': 'Location', 'nav.booking': 'Booking',
         'wa.message': "Hello MEDA'S Barbershop, I'd like to get a haircut. Do you have any available slots right now?",
-        'hero.line1': "MEDA'S BARBERSHOP",
-        'hero.sub': '<span class="sub-title">The Best Barbershop In Town</span> The best barbershop in your city with friendly and skilled barbers, comfortable place, AC and free WiFi.',
+        'hero.line1': "MEDA'S",
+        'hero.subtitle': "THE BEST BARBERSHOP IN TOWN",
+        'hero.desc': 'The best barbershop in your city with friendly and skilled barbers, comfortable place, AC and free WiFi.',
         'hero.cta': 'View Services + Prices',
         'why.title': 'WHY <span class="accent">MEDA\'S Barbershop</span>?',
         'why.desc': 'Not just a haircut — it\'s about experience and comfort.',
