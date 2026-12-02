@@ -13,11 +13,15 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
       --bg-main: #0d0d0d; --bg-card: #1a1a1a; --bg-card-hover: #242424; --bg-footer: #050505;
-      /* UPDATE WARNA DI SINI */
-      --amber: #C08B36; /* Kuning Tua / Dark Gold */
+      
+      /* ========================================= */
+      /* UPDATE WARNA DI SINI (LEBIH GELAP & JELAS) */
+      /* ========================================= */
+      --amber: #A67C00; /* Kuning Tua (Bronze) */
+      --text-gray: #A0A0A0; /* Abu-abu untuk MEDA'S */
+      
       --brick: #A5432F; 
       --text-primary: #FAFAF7; 
-      --text-gray: #B0B0B0; /* Abu-abu untuk MEDA'S */
       --text-secondary: #c8c8c4; 
       --text-muted: #8a8a86;
       --border-subtle: rgba(255,255,255,0.08); --border-card: rgba(255,255,255,0.06);
@@ -54,7 +58,7 @@
     /* TOGGLE BAHASA ABU-ABU */
     .lang-toggle { display: flex; align-items: center; gap: 2px; background: rgba(0,0,0,0.4); border-radius: 999px; padding: 3px; border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
     .lang-toggle button { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: rgba(255,255,255,0.8); transition: all 0.3s var(--ease); }
-    .lang-toggle button.active { background: #666; color: #fff; } /* Tombol aktif abu-abu */
+    .lang-toggle button.active { background: #666; color: #fff; } 
     
     .btn-nav-booking { display: none; align-items: center; gap: 6px; background: var(--amber); color: #111; font-weight: 700; font-size: 0.8rem; padding: 10px 18px; border-radius: 999px; transition: all 0.3s var(--ease); }
     .hamburger { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 12px; gap: 5px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.3); backdrop-filter: blur(5px); }
@@ -62,33 +66,34 @@
     .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-    .mobile-menu { position: fixed; top: 0; left: 0; right: 0; z-index: 850; background: rgba(13,13,13,0.98); padding: 90px 24px 32px; transform: translateY(-100%); transition: transform 0.5s var(--ease); border-bottom: 1px solid rgba(192,139,54,0.2); visibility: hidden; }
+    .mobile-menu { position: fixed; top: 0; left: 0; right: 0; z-index: 850; background: rgba(13,13,13,0.98); padding: 90px 24px 32px; transform: translateY(-100%); transition: transform 0.5s var(--ease); border-bottom: 1px solid rgba(166,124,0,0.2); visibility: hidden; }
     .mobile-menu.open { transform: translateY(0); visibility: visible; }
     .mobile-menu ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
     .mobile-menu a { display: block; color: var(--text-primary); font-size: 1.05rem; font-weight: 500; padding: 14px 8px; border-bottom: 1px solid var(--border-subtle); }
     .mobile-menu .btn-mobile-booking { display: flex; justify-content: center; background: var(--amber); color: #111; font-weight: 700; padding: 16px; border-radius: 999px; margin-top: 20px; }
 
-    /* HERO SECTION - SISTEM PAKU (ABSOLUTE POSITION) */
+    /* HERO SECTION */
     .hero { position: relative; height: 100svh; overflow: hidden; background: #000; }
     .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; filter: brightness(1.15) contrast(1.05); z-index: 1; }
     
     .hero-content { position: absolute; inset: 0; z-index: 2; }
     
-    /* 1. Teks MEDA'S - Dipaku di 22% dari atas */
+    /* 1. Teks MEDA'S DI TENGAH JADI ABU-ABU */
     .hero h1 { 
       position: absolute; top: 22%; left: 0; width: 100%; text-align: center;
-      font-family: var(--font-classic); font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1.1; color: var(--text-primary); 
+      font-family: var(--font-classic); font-size: clamp(3rem, 10vw, 5.5rem); line-height: 1.1; 
+      color: var(--text-gray); /* <--- INI YANG DIUBAH JADI ABU-ABU */
       text-shadow: 0 4px 15px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7); 
     }
     
-    /* 2. Teks THE BEST - Dipaku di 32% dari atas */
+    /* 2. Teks THE BEST */
     .hero-sub-title { 
       position: absolute; top: 32%; left: 0; width: 100%; text-align: center;
       font-family: var(--font-classic); font-weight: 700; font-size: clamp(1.1rem, 4vw, 1.6rem); color: var(--amber); 
       text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 10px rgba(0,0,0,1); 
     }
     
-    /* 3. Deskripsi & Tombol - Dipaku di 8% dari bawah */
+    /* 3. Deskripsi & Tombol */
     .hero-bottom { 
       position: absolute; bottom: 8%; left: 0; width: 100%; padding: 0 24px;
       display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center;
@@ -96,9 +101,9 @@
     .hero-desc { font-size: clamp(0.95rem, 3vw, 1.1rem); color: var(--text-primary); max-width: 600px; font-weight: 500; line-height: 1.5; text-shadow: 0 2px 10px rgba(0,0,0,1); margin: 0; }
     .hero-cta { display: flex; justify-content: center; width: 100%; }
     
-    /* TOMBOL DENGAN GARIS PUTIH */
+    /* TOMBOL */
     .btn-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--amber); color: #fff; font-weight: 700; font-size: 1rem; padding: 16px 36px; border-radius: 999px; transition: all 0.3s var(--ease); border: 2px solid #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.4); text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
-    .btn-primary:hover { background: #a5762b; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(192,139,54,0.5); } /* Hover disesuaikan dengan kuning tua */
+    .btn-primary:hover { background: #8a6600; transform: translateY(-3px); box-shadow: 0 12px 32px rgba(166,124,0,0.5); } 
 
     /* Animasi */
     .hero h1, .hero-sub-title, .hero-desc, .hero-cta { opacity: 0; transform: translateY(20px); animation: lineUp 0.8s var(--ease) forwards; }
@@ -157,7 +162,7 @@
 
     .map-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 24px;}
     @media (min-width: 768px) { .map-grid { grid-template-columns: repeat(3, 1fr); } }
-    .map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(192,139,54,0.1); color: var(--amber); border: 1px solid var(--amber); font-weight: 700; padding: 16px; border-radius: 999px; transition: all 0.3s; text-align: center;}
+    .map-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(166,124,0,0.1); color: var(--amber); border: 1px solid var(--amber); font-weight: 700; padding: 16px; border-radius: 999px; transition: all 0.3s; text-align: center;}
     .map-btn:hover { background: var(--amber); color: #111; }
 
     .footer { background: var(--bg-footer); padding: 48px 0 32px; border-top: 1px solid var(--border-subtle); }
